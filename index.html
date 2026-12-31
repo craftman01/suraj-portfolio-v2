@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>Suraj M Rajeev — Front-End Developer &amp; Project Engineer</title>
+    <script>
+      // Restore clean SPA URL redirected from GitHub Pages 404.html
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+    <meta
+      name="description"
+      content="Portfolio of Suraj M Rajeev, a Front-End Developer and Project Engineer specializing in React, responsive UI engineering, modern web experiences, and SEO."
+    />
+    <meta name="theme-color" content="#02091c" />
+    <meta property="og:title" content="Suraj M Rajeev — Front-End Developer &amp; Project Engineer" />
+    <meta
+      property="og:description"
+      content="Interactive React portfolio featuring modern UI craftsmanship, selected projects, and engineering experience."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Suraj M Rajeev",
+        "jobTitle": "Front-End Developer & Project Engineer",
+        "email": "mailto:surajachu2001@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kochi",
+          "addressRegion": "Kerala",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/Craftman01",
+          "https://www.linkedin.com/in/suraj-rajeev-782b541a3",
+          "https://craftman01.github.io/its_my-portfolio/"
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#02091c] text-white antialiased selection:bg-[#3b82f6]/40 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Antonio", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #02091c;
+  --color-abyss: #04102b;
+  --color-nebula: #071742;
+  --color-cobalt: #1e5eff;
+  --color-electric: #3b82f6;
+  --color-cyan-glow: #60a5fa;
+  --color-ice: #7dd3fc;
+  --color-frost: #cbd5e1;
+}
+
+@layer base {
+  html {
+    background-color: #02091c;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(30, 94, 255, 0.2), transparent 65%),
+      radial-gradient(ellipse 65% 45% at 50% 100%, rgba(14, 165, 233, 0.14), transparent 70%),
+      linear-gradient(180deg, #02091c 0%, #041130 45%, #030d26 100%);
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.42);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #02091c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.45);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 211, 252, 0.75);
+}
+
+/* Chamfered octagonal HUD container geometry (inspired by sci-fi glass HUD) */
+.hud-chamfer {
+  --hud-cut: 12px;
+  clip-path: polygon(
+    var(--hud-cut) 0,
+    calc(100% - var(--hud-cut)) 0,
+    100% var(--hud-cut),
+    100% calc(100% - var(--hud-cut)),
+    calc(100% - var(--hud-cut)) 100%,
+    var(--hud-cut) 100%,
+    0 calc(100% - var(--hud-cut)),
+    0 var(--hud-cut)
+  );
+}
+
+.hud-chamfer-sm {
+  --hud-cut: 8px;
+}
+
+.hud-chamfer-lg {
+  --hud-cut: 18px;
+}
+
+/* Subtle scanline sheen over glass panels */
+.hud-scanline {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(125, 211, 252, 0.025) 0px,
+    rgba(125, 211, 252, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Volumetric wordmark aura for the Hero centerpiece */
+.hero-wordmark-glow {
+  text-shadow:
+    0 0 22px rgba(59, 130, 246, 0.65),
+    0 0 60px rgba(30, 94, 255, 0.42),
+    0 0 110px rgba(14, 165, 233, 0.28);
+}
+
+.hero-beam {
+  background: radial-gradient(
+    ellipse 52% 28% at 50% 50%,
+    rgba(59, 130, 246, 0.34) 0%,
+    rgba(30, 94, 255, 0.14) 38%,
+    transparent 74%
+  );
+  filter: blur(28px);
+}
+
+.hud-text-glow {
+  text-shadow: 0 0 16px rgba(96, 165, 250, 0.55);
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4.5s ease-in-out infinite;
+}
+
+@keyframes orbital-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbital-spin {
+  animation: orbital-spin 34s linear infinite;
+}
+
+.animate-orbital-spin-reverse {
+  animation: orbital-spin 46s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-slow,
+  .animate-orbital-spin,
+  .animate-orbital-spin-reverse {
+    animation: none;
+  }
+}
